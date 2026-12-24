@@ -1,0 +1,49 @@
+[package]
+name = "mev-host"
+description = "Validator side of the out-of-process MEV module: regions, session service, ring producers, filter"
+version = { workspace = true }
+repository = { workspace = true }
+homepage = { workspace = true }
+license = { workspace = true }
+edition = { workspace = true }
+rust-version = { workspace = true }
+publish = false
+
+[features]
+# Test hooks: holding the ring 2 and ring 3 producer locks from a test, and
+# making the release of a retired session's memory fail.
+dev-context-only-utils = ["mev-api/dev-context-only-utils"]
+# Compatibility alias only: the `TX_COMMIT` tap of `publisher/tx_commit.rs`
+# and the service-window budget (`epoch.rs`) are part of every supported
+# build (design 4.5, 26.5). Enabling it changes nothing.
+tx-commit-direct = ["mev-api/tx-commit-direct"]
+
+[dependencies]
+mev-api = { path = "../mev-api" }
+
+[target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+ahash = { workspace = true }
+arc-swap = { workspace = true }
+log = { workspace = true }
+nix = { workspace = true, features = ["fs", "poll", "process", "sched", "socket", "time", "uio", "user"] }
+# The 128-bit cells of the service-window budget (`epoch.rs`). Its default
+# features (`fallback`) keep `AtomicU128` defined on every target; where
+# the 128-bit compare-and-swap is not lock-free, `Host::new_validator`
+# builds the stock budget instead, so the lock-based fallback is never used
+# on a tap.
+portable-atomic = { version = "=1.13.1" }
+
+# Not in a Loom model: its HTTP client does not build with `--cfg loom`.
+[target.'cfg(all(target_os = "linux", target_env = "gnu", not(loom)))'.dependencies]
+solana-metrics = { workspace = true }
+
+[dev-dependencies]
+agave-logger = { workspace = true }
+mev-host = { path = ".", features = ["dev-context-only-utils"] }
+
+# Only for `tests/epoch_loom.rs`.
+[target.'cfg(loom)'.dev-dependencies]
+loom = { workspace = true }
+
+[lints]
+workspace = true

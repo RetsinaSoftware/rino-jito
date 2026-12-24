@@ -1,0 +1,55 @@
+[package]
+name = "agave-mev-tx-accept"
+description = "Native acceptance driver of the MEV TX_COMMIT tap: the validator's own route, no mev dev hooks"
+publish = false
+version = { workspace = true }
+authors = { workspace = true }
+repository = { workspace = true }
+homepage = { workspace = true }
+license = { workspace = true }
+edition = { workspace = true }
+workspace = ".."
+
+# Build it alone (`-p agave-mev-tx-accept`): Cargo unifies features over the
+# packages of one invocation, and another member could enable
+# `dev-context-only-utils` on mev-host through a shared dependency.
+#
+# `mev-host` and `mev-api` carry no feature here, so the measured
+# `publish_commits` and its host are the production build. `solana-runtime`
+# needs `dev-context-only-utils` for the fixture's test bank
+# (`Bank::new_for_tests`, `register_recent_blockhash_for_test`) and
+# `mev-tx-bench` for the bank-entry shim and the staged oracle; neither
+# enables anything in mev-host or mev-api (runtime/Cargo.toml).
+
+[features]
+agave-unstable-api = []
+dev-context-only-utils = []
+dummy-for-ci-check = []
+stable-abi = []
+
+[target.'cfg(all(target_os = "linux", target_env = "gnu", target_pointer_width = "64", target_endian = "little"))'.dependencies]
+agave-feature-set = { workspace = true }
+libc = "0.2.191"
+mev-api = { path = "../../mev-api" }
+mev-host = { path = "../../mev-host" }
+nix = { version = "0.31.3", features = ["socket", "uio"] }
+serde_json = { workspace = true }
+solana-account = { workspace = true }
+solana-accounts-db = { workspace = true }
+solana-clock = { workspace = true }
+solana-hash = { workspace = true }
+solana-instruction = { workspace = true }
+solana-keypair = { workspace = true }
+solana-pubkey = { workspace = true }
+solana-runtime = { workspace = true, features = ["dev-context-only-utils", "mev-tx-bench"] }
+solana-runtime-transaction = { workspace = true, features = ["dev-context-only-utils"] }
+solana-signer = { workspace = true }
+solana-svm = { workspace = true }
+solana-svm-timings = { workspace = true }
+solana-system-interface = { workspace = true }
+solana-system-transaction = { workspace = true }
+solana-transaction = { workspace = true }
+
+[lints.rust.unexpected_cfgs]
+level = "warn"
+check-cfg = ['cfg(target_os, values("solana"))']

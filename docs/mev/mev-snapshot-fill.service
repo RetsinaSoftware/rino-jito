@@ -1,0 +1,83 @@
+# Reference unit for the fill tool, beside mev-runner.service. Install it as
+# /etc/systemd/system/mev-snapshot-fill.service and edit every line marked
+# TAILOR.
+#
+# The tool reads snapshot archives and gives the module the accounts it asks
+# for. It stays running and looks at the module's request every few seconds,
+# so it may start before or after the runner. While nothing is asked it holds
+# no archive and next to no memory. It is no part of the validator or the
+# runner: it can be stopped, or killed, at any time, and then leaves no result
+# under its final name.
+[Unit]
+Description=Fill of the MEV pool cache from snapshot archives
+
+[Service]
+Type=exec
+# The user of mev-runner: the module takes only a result of its own user.
+User=mev-runner
+Group=mev-runner
+# TAILOR: a group that may read the archives, if others may not.
+#SupplementaryGroups=
+
+# TAILOR: --dir is the directory of the module's argument for the fill. The
+# result holds every account the module asks for; on tmpfs it is memory.
+# --archives is the directory of the snapshot archives, given once for the
+# full and once for the incremental ones if they are apart.
+# --bytes-per-second limits what is read from the archives. It is what keeps
+# the disk free for the validator: see IOSchedulingClass below.
+# --max-bytes is the memory for the accounts that pass; more is an error. An
+# account counts with its data and 448 bytes.
+# --sha256 is for archives copied from another host: the sums, as sha256sum
+# prints them there.
+ExecStart=/opt/mev/bin/mev-snapshot-fill --stay --dir /run/mev-runner --archives /path/to/snapshots --bytes-per-second 200000000 --max-bytes 8589934592
+#          --sha256 /path/to/snapshots/SHA256SUMS
+
+# SIGTERM ends it in order, with exit code 0.
+Restart=on-failure
+RestartSec=30
+# Wrong arguments: trying again does not help.
+RestartPreventExitStatus=64
+
+# After everything else, for processor and disk. The idle class of the disk
+# has an effect only under a disk scheduler that knows classes; many NVMe
+# disks have none. The limits below and --bytes-per-second always have one.
+Nice=19
+CPUSchedulingPolicy=idle
+IOSchedulingClass=idle
+# TAILOR: CPUs the validator does not use. The tool uses one.
+AllowedCPUs=2-3
+CPUQuota=100%
+# TAILOR: at least twice --max-bytes and 1 GB if --dir is on tmpfs, once and
+# 1 GB if it is on a disk. The pages of a file on tmpfs count for the service
+# that wrote them. The tool gives its table back while it writes the result,
+# and removes an old result first, so one result and one table take about
+# --max-bytes together. The second part is for an old result that the module
+# still has open: its pages go only when the module closes it.
+MemoryMax=17G
+MemorySwapMax=0
+# TAILOR: the device of the archives, and the most to read from it.
+#IOReadBandwidthMax=/dev/nvme0n1 200M
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=none
+# TAILOR: the one place it writes to. As in mev-runner.service, so that either
+# unit can start first and neither takes the directory away. If --dir is
+# another directory, name it with ReadWritePaths= instead; it must exist.
+RuntimeDirectory=mev-runner
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+# TAILOR: every directory with a validator key, as a real path without
+# symbolic links. A path that does not exist stops the unit from starting.
+InaccessiblePaths=/path/to/keys
+
+[Install]
+WantedBy=multi-user.target

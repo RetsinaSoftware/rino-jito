@@ -1,0 +1,28 @@
+[package]
+name = "mev-placeholder-module"
+description = "Placeholder out-of-process MEV module: counts, mirrors and fault-injects"
+version = { workspace = true }
+repository = { workspace = true }
+homepage = { workspace = true }
+license = { workspace = true }
+edition = { workspace = true }
+rust-version = { workspace = true }
+publish = false
+
+[lib]
+name = "mev_placeholder_module"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Test only. Adds the module arguments `cache_assume_empty` and
+# `cache_kill_after`. Without it (the normal build) the module refuses
+# both like any unknown argument.
+test-args = ["mev-pool-cache/test-args"]
+
+[dependencies]
+mev-api = { path = "../mev-api" }
+mev-pool-cache = { path = "../mev-pool-cache" }
+
+[lints]
+workspace = true

@@ -1,0 +1,47 @@
+[package]
+name = "mev-runner"
+description = "Runner process that hosts an out-of-process MEV module"
+version = { workspace = true }
+repository = { workspace = true }
+homepage = { workspace = true }
+license = { workspace = true }
+edition = { workspace = true }
+rust-version = { workspace = true }
+publish = false
+
+[[bin]]
+name = "mev-runner"
+path = "src/main.rs"
+
+[dependencies]
+hex = { workspace = true }
+libc = { workspace = true }
+mev-api = { path = "../mev-api" }
+# `--module-sha256`: the streaming `Hasher` needs the `sha2` feature.
+solana-sha256-hasher = { workspace = true, features = ["sha2"] }
+
+[dev-dependencies]
+# The reader of the recorder's files, for `tests/feed_recorder.rs`.
+mev-feed-file = { path = "../mev-feed-file" }
+# Only its `.so` is used, like that of the probe module below.
+mev-feed-recorder = { path = "../mev-feed-recorder" }
+# In the validator's place, for `tests/feed_replay.rs`.
+mev-feed-replay = { path = "../mev-feed-replay" }
+# The real host for the subscription fixtures, and its subscribe interval.
+mev-host = { path = "../mev-host" }
+# Built as rlib and cdylib: the end-to-end fixtures load its `.so` into the
+# real runner binary.
+# `test-args`: the cache fixtures stand in for the first fill and end the
+# module at points of a cache write. Tests only; a normal build of the
+# module has neither argument.
+mev-placeholder-module = { path = "../mev-placeholder-module", features = ["test-args"] }
+# The cache fixtures make a cache file of their own for a start with a
+# large file. Tests only: the runner does not use the library.
+mev-pool-cache = { path = "../mev-pool-cache" }
+# Raw C-ABI test module (hold, hang, per-record log, host calls around
+# `mev_destroy`). Only its `.so` is used; never referenced from Rust, so
+# its exports do not meet the placeholder's in a test binary.
+mev-probe-module = { path = "tests/probe-module" }
+
+[lints]
+workspace = true

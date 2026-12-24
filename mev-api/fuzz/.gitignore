@@ -1,0 +1,6 @@
+# Standard cargo-fuzz layout: only sources are tracked.
+/target/
+/corpus/
+/artifacts/
+/coverage/
+/Cargo.lock

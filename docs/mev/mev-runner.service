@@ -1,0 +1,71 @@
+# Reference unit for mev-runner; see OPERATOR.md next to it. Install it as
+# /etc/systemd/system/mev-runner.service. Edit every line marked TAILOR.
+[Unit]
+Description=MEV runner
+# TAILOR: the validator's unit. Order only: while the validator replays or is
+# down the runner exits with 2 and is started again.
+After=agave-validator.service
+# A validator restart takes longer than any start limit.
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+User=mev-runner
+Group=mev-runner
+# May enter the validator's socket directory.
+SupplementaryGroups=mevfeed
+
+EnvironmentFile=/etc/mev-runner/mev-runner.env
+# An empty or unset digest is a command-line error (64): nothing is loaded.
+# --idle is left at its default; for a validator that leads see "A validator that leads" in OPERATOR.md.
+ExecStart=/opt/mev/bin/mev-runner --socket ${MEV_SOCKET} --module ${MEV_MODULE} --module-sha256 ${MEV_MODULE_SHA256} $MEV_RUNNER_ARGS
+
+Restart=on-failure
+RestartSec=5
+# Protocol mismatch, module load failure, command line: trying again does not
+# help.
+RestartPreventExitStatus=3 4 64
+# The runner's 2 s grace starts when its supervisor observes the stop request;
+# systemd allows ten seconds before it enforces its own timeout.
+TimeoutStopSec=10
+
+# TAILOR: CPUs the validator does not use; --cpu must name one of them.
+AllowedCPUs=2-3
+# TAILOR: what the module needs. A pool cache file on tmpfs counts in full for
+# the unit that creates it, so at least
+#   4,096 + 128 x cache_entries + cache_bytes   the file
+#   + 72 x cache_entries                        its table of keys, at most
+#   + 1 GB                                      everything else
+# 4G is for a file of up to 2,000,000 entries and 2.5 GB of data. With too
+# little the kernel kills the runner while it creates the file, at every start.
+# See OPERATOR.md, "Pool cache file".
+MemoryMax=4G
+MemorySwapMax=0
+# Keeps the kernel's automatic NUMA balancing from moving the runner's memory,
+# which stops its thread for milliseconds. See OPERATOR.md.
+NUMAPolicy=local
+
+# /run/mev-runner for the module's pool cache file (OPERATOR.md, "Pool cache
+# file"). Kept across stop and restart; a reboot empties it. Its pages are
+# memory of the host whether the unit runs or not.
+RuntimeDirectory=mev-runner
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+PrivateTmp=yes
+PrivateDevices=yes
+# TAILOR: the ledger (admin.rpc is in it) and every directory with a
+# validator key, as real paths without symbolic links. A path that does not
+# exist stops the unit from starting, so these must be edited.
+InaccessiblePaths=/path/to/ledger
+InaccessiblePaths=/path/to/keys
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,33 @@
+[package]
+name = "mev-feed-replay"
+description = "Plays a recording of the out-of-process MEV feed to mev-runner, in the validator's place"
+version = { workspace = true }
+repository = { workspace = true }
+homepage = { workspace = true }
+license = { workspace = true }
+edition = { workspace = true }
+rust-version = { workspace = true }
+publish = false
+
+[lib]
+name = "mev_feed_replay"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mev-feed-replay"
+path = "src/main.rs"
+
+[dependencies]
+agave-logger = { workspace = true }
+mev-api = { path = "../mev-api" }
+mev-feed-file = { path = "../mev-feed-file" }
+mev-host = { path = "../mev-host" }
+signal-hook = { workspace = true }
+solana-sdk-ids = { workspace = true }
+
+[dev-dependencies]
+mev-feed-recorder = { path = "../mev-feed-recorder" }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

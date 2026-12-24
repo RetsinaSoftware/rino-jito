@@ -1,0 +1,24 @@
+[package]
+name = "mev-probe-module"
+description = "Test-only MEV module with raw C exports for the mev-runner end-to-end fixtures"
+version = { workspace = true }
+repository = { workspace = true }
+homepage = { workspace = true }
+license = { workspace = true }
+edition = { workspace = true }
+rust-version = { workspace = true }
+publish = false
+
+[lib]
+name = "mev_probe_module"
+path = "src/lib.rs"
+# The cdylib is what the fixtures load; the rlib only lets `mev-runner` list
+# this crate as a dev-dependency so a scoped `cargo test` builds the `.so`.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+libc = { workspace = true }
+mev-api = { path = "../../../mev-api" }
+
+[lints]
+workspace = true

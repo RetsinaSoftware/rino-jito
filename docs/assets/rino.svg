@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="rino-title">
+  <title id="rino-title">Rino</title>
+  <rect x="8" y="8" width="240" height="240" rx="48" ry="48" fill="#0b1f33"/>
+  <path d="M48 119 L42 44 L79 87 Z" fill="#1fa896"/>
+  <path d="M40 220 L40 124 L66 84 L80 34 L108 80 L142 96 L176 126 L214 152 L230 174 L222 198 L186 210 L142 202 L112 220 Z" fill="#3ddbb4"/>
+  <path d="M40 220 L40 164 L112 180 L142 202 L112 220 Z" fill="#1fa896"/>
+  <path d="M80 34 L108 80 L88 84 Z" fill="#1fa896"/>
+  <path d="M170 122 L228 50 L214 152 Z" fill="#eafff7"/>
+  <path d="M140 96 L160 62 L168 118 Z" fill="#eafff7"/>
+  <path d="M118 128 L140 124 L134 142 Z" fill="#0b1f33"/>
+  <path d="M204 170 L216 172 L208 182 Z" fill="#0b1f33"/>
+  <path d="M186 210 L222 198 L196 194 Z" fill="#1fa896"/>
+</svg>

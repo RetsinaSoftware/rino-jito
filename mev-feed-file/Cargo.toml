@@ -1,0 +1,19 @@
+[package]
+name = "mev-feed-file"
+description = "File format of recordings of the out-of-process MEV feed: writer side and reader"
+version = { workspace = true }
+repository = { workspace = true }
+homepage = { workspace = true }
+license = { workspace = true }
+edition = { workspace = true }
+rust-version = { workspace = true }
+publish = false
+
+[lib]
+name = "mev_feed_file"
+path = "src/lib.rs"
+
+[dependencies]
+
+[lints]
+workspace = true

@@ -1,0 +1,48 @@
+[package]
+name = "mev-api-fuzz"
+description = "libFuzzer targets for the mev-api ring, wire and control readers"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+# A workspace of its own: cargo-fuzz builds it with its own flags and lock
+# file, and the repository workspace does not see it.
+[workspace]
+
+[features]
+# Accepted so that the repository's lint invocation
+# (`--features dummy-for-ci-check,stable-abi`) also works here. They select
+# nothing.
+dummy-for-ci-check = []
+stable-abi = []
+
+[dependencies]
+libfuzzer-sys = "0.4"
+mev-api = { path = ".." }
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "ring"
+path = "fuzz_targets/ring.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "wire"
+path = "fuzz_targets/wire.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "control"
+path = "fuzz_targets/control.rs"
+test = false
+doc = false
+bench = false

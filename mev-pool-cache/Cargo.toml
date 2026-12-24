@@ -1,0 +1,29 @@
+[package]
+name = "mev-pool-cache"
+description = "Module-side pool cache file and start sequence for out-of-process MEV modules"
+version = { workspace = true }
+repository = { workspace = true }
+homepage = { workspace = true }
+license = { workspace = true }
+edition = { workspace = true }
+rust-version = { workspace = true }
+publish = false
+
+[lib]
+name = "mev_pool_cache"
+path = "src/lib.rs"
+
+[features]
+# Test only: `Start::test_only_assume_whole`, for the argument
+# `cache_assume_empty` of a test build of the placeholder module.
+test-args = []
+
+[dependencies]
+libc = { workspace = true }
+# Feed record types for the start sequence only. The cache file itself uses
+# nothing of it. The dependency goes this way alone: nothing the validator
+# is built from depends on this crate.
+mev-api = { path = "../mev-api" }
+
+[lints]
+workspace = true

@@ -1,0 +1,47 @@
+[package]
+name = "mev-snapshot-fill"
+description = "Reads the accounts of given owner programs out of snapshot archives, for the pool cache of an out-of-process MEV module"
+version = { workspace = true }
+repository = { workspace = true }
+homepage = { workspace = true }
+license = { workspace = true }
+edition = { workspace = true }
+rust-version = { workspace = true }
+publish = false
+
+[lib]
+name = "mev_snapshot_fill"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mev-snapshot-fill"
+path = "src/main.rs"
+
+# Nothing of the validator: no accounts-db, no snapshots crate, no runtime.
+# The tool parses what it needs of an archive itself, and the tests check
+# that against archives the validator's own code makes.
+[dependencies]
+bs58 = { workspace = true, features = ["std"] }
+hex = { workspace = true }
+libc = { workspace = true }
+lz4 = { workspace = true }
+# The request and the result file, which the module reads with the same code.
+mev-pool-cache = { path = "../mev-pool-cache" }
+# `--sha256`: the streaming `Hasher` needs the `sha2` feature.
+solana-sha256-hasher = { workspace = true, features = ["sha2"] }
+tar = { workspace = true }
+zstd = { workspace = true }
+
+[dev-dependencies]
+agave-snapshots = { workspace = true }
+agave-votor-messages = { workspace = true }
+solana-account = { workspace = true }
+solana-accounts-db = { workspace = true }
+solana-genesis-config = { workspace = true }
+solana-leader-schedule = { workspace = true }
+solana-pubkey = { workspace = true, features = ["rand"] }
+solana-runtime = { workspace = true, features = ["dev-context-only-utils"] }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true
