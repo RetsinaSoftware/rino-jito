@@ -2,7 +2,7 @@
 
 What this release is compatible with, what a build of it must keep true, and
 what to check before you rely on it. The baseline is Jito-Solana
-`v4.5.1-jito`.
+`v4.5.2-jito`.
 
 Related documentation: [OPERATOR.md](OPERATOR.md), [METRICS.md](METRICS.md),
 [module-abi.md](module-abi.md), [feed-format.md](feed-format.md).
@@ -11,8 +11,8 @@ Related documentation: [OPERATOR.md](OPERATOR.md), [METRICS.md](METRICS.md),
 
 | | |
 | --- | --- |
-| Upstream base | `v4.5.1-jito`, commit `b88353afd8a41000e634e486c06f7c733fa4a266` |
-| Workspace version | `4.5.1` |
+| Upstream base | `v4.5.2-jito`, commit `e3e2d5da83eae4c4f75c1766739006b7e307cf8d` |
+| Workspace version | `4.5.2` |
 | Rust toolchain | `1.99.1` |
 | Control protocol (validator and runner) | `1.6` |
 | Module ABI (runner and module) | `1.2` |

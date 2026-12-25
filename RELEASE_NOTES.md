@@ -1,7 +1,7 @@
-# rino-jito v4.5.1
+# rino-jito v4.5.2
 
-Source release. Based on Jito-Solana `v4.5.1-jito`
-(commit `b88353afd8a41000e634e486c06f7c733fa4a266`), workspace version `4.5.1`.
+Source release. Based on Jito-Solana `v4.5.2-jito`
+(commit `e3e2d5da83eae4c4f75c1766739006b7e307cf8d`), workspace version `4.5.2`.
 
 ## What it adds to the upstream validator
 
@@ -62,5 +62,5 @@ The runner and the example module are optional
 
 ## Upstream changes
 
-For what `v4.5.1-jito` itself changed, see [CHANGELOG.md](CHANGELOG.md)
+For what `v4.5.2-jito` itself changed, see [CHANGELOG.md](CHANGELOG.md)
 and the upstream release.

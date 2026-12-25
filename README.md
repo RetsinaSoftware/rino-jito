@@ -2,9 +2,9 @@
   <img src="docs/assets/rino.svg" alt="Rino icon, an angular rhino head" width="128">
 </p>
 
-# rino-jito v4.5.1
+# rino-jito v4.5.2
 
-**Rino Jito is a Solana validator based on Jito-Solana `v4.5.1-jito`.**
+**Rino Jito is a Solana validator based on Jito-Solana `v4.5.2-jito`.**
 Its optional MEV feed lets operators run a strategy in a separate process and
 replace it without restarting the validator.
 
@@ -21,9 +21,9 @@ replace it without restarting the validator.
 
 | | |
 | --- | --- |
-| Release | `v4.5.1` |
-| Upstream base | `v4.5.1-jito`, commit `b88353afd8a41000e634e486c06f7c733fa4a266` |
-| Workspace version | `4.5.1` |
+| Release | `v4.5.2` |
+| Upstream base | `v4.5.2-jito`, commit `e3e2d5da83eae4c4f75c1766739006b7e307cf8d` |
+| Workspace version | `4.5.2` |
 | Rust toolchain | `1.99.1`, pinned in `rust-toolchain.toml` |
 | Control protocol (validator and runner) | `1.6` |
 | Module ABI (runner and module) | `1.2` |
@@ -85,7 +85,7 @@ A validator runs the MEV feed or BAM, not both.
   BAM URL.
 - While the feed is configured, `setBamUrl` with a URL is refused. Clearing the
   BAM URL is allowed.
-- Without any `--mev-*` option BAM works as in `v4.5.1-jito`.
+- Without any `--mev-*` option BAM works as in `v4.5.2-jito`.
 
 ## Compatibility
 

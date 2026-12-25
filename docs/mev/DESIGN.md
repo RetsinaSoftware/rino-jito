@@ -7,7 +7,7 @@ This is a short public overview. The normative references are
 [METRICS.md](METRICS.md).
 
 Versions of this release: control protocol `1.6`, module ABI
-`1.2`, on Jito-Solana `v4.5.1-jito`.
+`1.2`, on Jito-Solana `v4.5.2-jito`.
 
 ## 1. Objective
 

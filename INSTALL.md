@@ -1,4 +1,4 @@
-# Installing rino-jito v4.5.1
+# Installing rino-jito v4.5.2
 
 This release is source only. You build the validator yourself, on the kind of
 host that will run it.
@@ -15,10 +15,10 @@ host that will run it.
 
 ## 2. Get the source
 
-Take the tag `v4.5.1`, as a clone or as the source archive of the release:
+Take the tag `v4.5.2`, as a clone or as the source archive of the release:
 
 ```bash
-git clone --depth 1 --branch v4.5.1 https://github.com/RetsinaSoftware/rino-jito.git
+git clone --depth 1 --branch v4.5.2 https://github.com/RetsinaSoftware/rino-jito.git
 cd rino-jito
 ```
 
@@ -52,7 +52,7 @@ target/release/agave-validator --version
 sha256sum target/release/agave-validator
 ```
 
-The version is `4.5.1`. Record the digest. If you built the
+The version is `4.5.2`. Record the digest. If you built the
 runner and the example module:
 
 ```bash
@@ -66,7 +66,7 @@ The digest of a module is what you later pass to the runner as
 ## 5. Install the validator
 
 Install and start `target/release/agave-validator` the way you do for
-`v4.5.1-jito`, with your existing arguments. With no `--mev-*` option it
+`v4.5.2-jito`, with your existing arguments. With no `--mev-*` option it
 is meant to run as upstream does, BAM included.
 
 If you use XDP, grant the capabilities as upstream describes, with
