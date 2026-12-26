@@ -10,6 +10,12 @@ replace it without restarting the validator.
 
 [Installation guide](INSTALL.md) · [Release notes](RELEASE_NOTES.md) · [Operator guide](docs/mev/OPERATOR.md)
 
+> **First install with the Retsina MEV module.** Follow the
+> [installation guide of `mev-runner`](https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md).
+> The archive it uses is an asset of the
+> [`mev-runner` `v1.0.0` release](https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0).
+> That setup uses the feed, so it does not run BAM.
+
 - **Build from source.** This release includes the validator and `mev-runner`
   source. Build both locally if you plan to use the feed. No compiled validator
   or runner is distributed.
@@ -18,6 +24,7 @@ replace it without restarting the validator.
 - **Connect a module.** With the feed enabled, `mev-runner` loads your shared
   library and reads subscribed records from shared memory. Enable
   `--mev-inject` separately to let the module submit pre-signed transactions.
+  No strategy module is in this tree.
 
 | | |
 | --- | --- |
@@ -27,6 +34,7 @@ replace it without restarting the validator.
 | Rust toolchain | `1.99.1`, pinned in `rust-toolchain.toml` |
 | Control protocol (validator and runner) | `1.6` |
 | Module ABI (runner and module) | `1.2` |
+| Compatible standalone runner | [`mev-runner` `v1.0.0`](https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0) |
 | Supported target | 64-bit little-endian Linux with glibc |
 
 ## Build
@@ -95,8 +103,17 @@ A validator runs the MEV feed or BAM, not both.
 - **Module and runner.** The runner loads a module whose ABI major equals its
   own and whose ABI minor is not higher. This release has ABI
   `1.2`.
-- Everything needed is in this tree, the runner included. A copy of the runner
-  source on its own may be released separately as `RetsinaSoftware/mev-runner`.
+- **Standalone runner.** Everything needed is in this tree, the runner
+  included. The runner source on its own is released as
+  [`mev-runner` `v1.0.0`](https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0).
+  It speaks control protocol `1.6` and works with this validator. You can
+  use it in place of the runner built from this tree.
+- **Modules.** No module is in this tree but the example
+  `mev-placeholder-module`, which counts and mirrors records. The Retsina MEV
+  module is a proprietary binary, released separately as
+  [retsina-mev-module `v1.0.0`](https://github.com/RetsinaSoftware/retsina-mev-module/releases/tag/v1.0.0)
+  and inside the first-install archive of `mev-runner` `v1.0.0`. The license
+  of this repository does not cover it.
 
 ## What differs from the upstream repository
 

@@ -3,6 +3,14 @@
 This release is source only. You build the validator yourself, on the kind of
 host that will run it.
 
+> **First install with the Retsina MEV module.** Follow the
+> [installation guide of `mev-runner`](https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md)
+> in place of this page. It covers the build of this validator at `v4.5.2`,
+> an account and a service unit for the runner, and the module. The archive
+> it uses is an asset of the
+> [`mev-runner` `v1.0.0` release](https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0).
+> That setup uses the feed, so it does not run BAM.
+
 ## 1. Requirements
 
 - 64-bit little-endian Linux with glibc. The MEV feed is not available on
@@ -45,6 +53,10 @@ Optional, only for a host that will run the feed:
 `mev-placeholder-module` is the example module; it counts and mirrors records
 and is not a strategy.
 
+The standalone [`mev-runner` `v1.0.0`](https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0)
+speaks the same control protocol `1.6`. You can build the
+runner from that repository in place of the one in this tree.
+
 ## 4. Verify
 
 ```bash
@@ -69,12 +81,23 @@ Install and start `target/release/agave-validator` the way you do for
 `v4.5.2-jito`, with your existing arguments. With no `--mev-*` option it
 is meant to run as upstream does, BAM included.
 
-If you use XDP, grant the capabilities as upstream describes, with
-`VALIDATOR_BIN` set to the path of the installed binary:
+On Linux, XDP transmit in copy mode is enabled by default, as upstream. It
+needs extra capabilities on the installed binary. `--no-xdp` disables it, and
+the validator then sends over UDP. Set `VALIDATOR_BIN` to the path of the
+installed binary:
 
 ```bash
 sudo setcap 'cap_net_admin,cap_net_raw+eip' "${VALIDATOR_BIN:?set it to the installed agave-validator}"
 ```
+
+With `--xdp-zero-copy`, grant these instead:
+
+```bash
+sudo setcap 'cap_net_admin,cap_net_raw,cap_bpf,cap_perfmon+eip' "${VALIDATOR_BIN:?set it to the installed agave-validator}"
+```
+
+File capabilities belong to the file. If you use XDP, grant them again each
+time you replace the installed binary.
 
 ## 6. Turn the feed on (optional)
 
@@ -109,6 +132,15 @@ The full list of options, their defaults and limits is in
 
 ## 7. Modules
 
+- **No module is in this tree** but the example. Bring your own or one from a
+  publisher you trust.
+- **The Retsina MEV module** is a proprietary binary, released separately as
+  [retsina-mev-module `v1.0.0`](https://github.com/RetsinaSoftware/retsina-mev-module/releases/tag/v1.0.0).
+  The license of this repository does not cover it. For a first installation
+  use the
+  [installation guide of `mev-runner`](https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md),
+  which starts it under an account of its own, without a key and with sending
+  switched off.
 - **Compatibility.** This runner has module ABI `1.2` and speaks
   control protocol `1.6`. It loads a module with the same ABI
   major and an ABI minor that is not higher.
