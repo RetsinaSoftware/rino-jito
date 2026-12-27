@@ -2,6 +2,60 @@
 
 This release is source only. Build it on the kind of host that will run it.
 
+## One command
+
+This is for the operator of an existing validator. Review
+[the script](install.py) first. Then run this as your normal user in a
+terminal, in an empty private directory, since the download overwrites any
+`install.py` there.
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/RetsinaSoftware/rino-jito/main/install.py && python3 install.py
+```
+
+It builds this release from the pinned commit and asks for the path of the
+`agave-validator` to replace and for the XDP mode, which must match your
+startup flags as in step 2. It shows both checksums and waits for a typed
+confirmation before it uses `sudo`. Nothing is stopped or restarted. The new
+binary runs from the next start of the validator, an automatic one included.
+
+A dry run is optional. It builds and verifies the release without `sudo` or
+replacing a binary. The downloaded script and Rust caches remain.
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/RetsinaSoftware/rino-jito/main/install.py && python3 install.py --dry-run
+```
+
+After a dry run, install with `python3 install.py` on the downloaded file. It
+builds again.
+
+You need
+
+- x86-64-v2 Linux with glibc and Python 3.10 or newer
+- `curl`, `git`, `rustup` and the build packages of [step 1](#1-build)
+- `sudo` and the `setcap` and `getcap` tools (`libcap2-bin` on Debian and Ubuntu)
+- space for a release build in `TMPDIR`, on a filesystem that allows
+  executables
+
+The binary to replace must be a readable regular executable. Give its real
+path, with no symlink on the way. Every directory from `/` down to it must be
+owned by root and not writable by group or others. For any other layout, such
+as `active_release` under a home directory, use the manual steps below.
+
+The old binary stays next to the new one as `agave-validator.previous`. To
+roll back, run the exact rollback command printed by the installer and
+restart. For the example below, set `VALIDATOR_BIN` to the absolute path of
+the installed binary.
+
+```bash
+sudo mv -T "${VALIDATOR_BIN:?set it to the installed agave-validator}.previous" "$VALIDATOR_BIN"
+```
+
+Keep the backup while you may need it. Move it aside when that is safe and
+before the next upgrade, because the script refuses to run when it exists. If
+an install was interrupted, look for `agave-validator.previous` and a
+`.agave-validator.stage.*` directory next to the binary before you retry.
+
 ## 1. Build
 
 Install Rust from [rustup](https://rustup.rs) and the build packages of the
