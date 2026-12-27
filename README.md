@@ -8,12 +8,22 @@
 Its optional MEV feed lets operators run a strategy in a separate process and
 replace it without restarting the validator.
 
-[Installation guide](INSTALL.md) · [Release notes](RELEASE_NOTES.md) · [Operator guide](docs/mev/OPERATOR.md)
+[Installation guide](INSTALL.md) · [Release notes](RELEASE_NOTES.md) · [Operator guide](docs/mev/OPERATOR.md) · [Rino overview](https://github.com/RetsinaSoftware)
 
-> **Retsina MEV module.** Install this validator with [INSTALL.md](INSTALL.md).
-> Then follow the
-> [installation guide of `mev-runner`](https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md).
-> That setup uses the feed, so it does not run BAM.
+Choose this fork or [rino-agave](https://github.com/RetsinaSoftware/rino-agave).
+The validator works without the runner, and the feed is off by default.
+
+> **Optional runner and Retsina MEV module.** Build and install this validator
+> by hand with [INSTALL.md](INSTALL.md). Then, for a validator that already
+> runs as a systemd service under a non-root user, one command in the
+> [installation guide of `mev-runner`](https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md)
+> builds the runner and installs the proprietary module from the first-install
+> archive, with no separate download. The installer never edits or restarts
+> the validator. In
+> [step 3](https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md#3-validator-options-and-restart)
+> you save and remove `--bam-url` and `--bam-direct` if present, add
+> `--mev-socket` and `--mev-runner-uid` and restart the validator yourself.
+> The feed and BAM exclude each other.
 
 | | |
 | --- | --- |
@@ -21,7 +31,8 @@ replace it without restarting the validator.
 | Upstream base | `v4.5.2-jito`, commit `e3e2d5da83eae4c4f75c1766739006b7e307cf8d` |
 | Rust toolchain | `1.99.1`, pinned in `rust-toolchain.toml` |
 | Control protocol (validator and runner) | `1.6` |
-| Module ABI (runner and module) | `1.2` |
+| Module ABI supported by `mev-runner` | `1.2` |
+| ABI of Retsina MEV module `v1.0.0` | `1.1` |
 | Compatible standalone runner | [`mev-runner` `v1.0.0`](https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0) |
 | Supported target | 64-bit little-endian Linux with glibc |
 
@@ -61,7 +72,13 @@ Then build the validator.
   strategy module is in this tree. The Retsina MEV module is a proprietary
   binary, released separately as
   [retsina-mev-module `v1.0.0`](https://github.com/RetsinaSoftware/retsina-mev-module/releases/tag/v1.0.0).
+  Later updates are listed under
+  [module releases](https://github.com/RetsinaSoftware/retsina-mev-module/releases).
   The license of this repository does not cover it.
+- The runner source is in this tree under
+  [`mev-runner`](https://github.com/RetsinaSoftware/rino-jito/tree/v4.5.2/mev-runner).
+  The standalone [mev-runner](https://github.com/RetsinaSoftware/mev-runner)
+  has a version of its own and works with both forks.
 - The runner and the validator need the same control protocol major. The
   runner loads a module with its own ABI major and an ABI minor that is not
   higher.
